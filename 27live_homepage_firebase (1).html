@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="27Live — News, Media, Entertainment. South African and global headlines.">
+<title>27Live | News • Media • Entertainment</title>
+<style>
+:root{--green:#159447;--ink:#111713;--muted:#68736c;--line:#e8ece9;--soft:#f5f8f6;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.top{background:#111713;color:#d9e2dc;font-size:11px}.top .wrap{height:34px;display:flex;justify-content:space-between;align-items:center}.top strong{color:#fff;letter-spacing:.4px}.toplinks{display:flex;gap:18px;color:#c0cbc3}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}.head{height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.mark{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-size:19px;font-weight:900;letter-spacing:-2px}.wordmark{font-size:29px;font-weight:900;letter-spacing:-1.5px;line-height:1}.wordmark span{color:var(--green)}.tag{font-size:8px;letter-spacing:1.8px;font-weight:800;color:#78827b;margin-top:5px}
+nav{display:flex;gap:21px;align-items:center;font-size:12px;font-weight:750}nav a{padding:31px 0;white-space:nowrap}nav a:hover,nav a.active{color:var(--green)}.actions{display:flex;gap:8px;align-items:center}.iconbtn,.menubtn{border:0;background:var(--soft);height:39px;width:39px;border-radius:50%;cursor:pointer;font-size:18px}.menubtn{display:none;background:transparent;font-size:23px}
+.search{display:none;padding:0 0 14px}.search.show{display:block}.search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;outline-color:var(--green)}
+.breaking{background:#f1f8f3;border-bottom:1px solid #e2eee5}.breaking .wrap{height:42px;display:flex;align-items:center;gap:13px}.breaking b{background:var(--green);color:white;padding:5px 9px;border-radius:3px;font-size:9px;letter-spacing:1px}.breaking span{font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:30px 0 58px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:19px;height:2px;background:var(--green)}
+.lead{display:grid;grid-template-columns:1.55fr .9fr;gap:24px;margin-top:14px}.hero{position:relative;min-height:420px;border-radius:11px;overflow:hidden;color:white;background:#25372c;isolation:isolate}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.03) 78%);z-index:-1}.hero-copy{position:absolute;left:28px;right:28px;bottom:27px}.pill{display:inline-block;background:var(--green);color:white;border-radius:3px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.hero h1{font-size:clamp(28px,3.6vw,43px);line-height:1.1;letter-spacing:-1.1px;max-width:680px;margin:12px 0}.meta{font-size:10px;color:var(--muted)}.hero .meta{color:#dbe3de}
+.side{display:flex;flex-direction:column;gap:13px}.sidearticle{display:grid;grid-template-columns:112px 1fr;gap:13px;padding-bottom:13px;border-bottom:1px solid var(--line);min-height:126px}.sidearticle:last-child{border:0;padding-bottom:0}.sidearticle img{width:112px;height:100px;object-fit:cover;border-radius:7px}.cat{font-size:9px;font-weight:900;letter-spacing:1px;color:var(--green);text-transform:uppercase}.sidearticle h3{font-size:14px;line-height:1.3;letter-spacing:-.2px;margin:5px 0 7px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 0}.filter{border:1px solid var(--line);border-radius:30px;background:#fff;padding:7px 13px;font-size:10px;font-weight:750;cursor:pointer}.filter:hover,.filter.active{background:var(--green);border-color:var(--green);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:32px;margin-top:42px}.sectionhead{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}.sectionhead h2{font-size:23px;letter-spacing:-.7px;margin:3px 0 0}.all{font-size:10px;font-weight:900;color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 19px}.card img{display:block;width:100%;height:185px;object-fit:cover;border-radius:8px;background:var(--soft)}.card h3{font-size:17px;line-height:1.28;letter-spacing:-.35px;margin:7px 0}.card p{font-size:11px;color:var(--muted);margin:0 0 8px}.card[hidden]{display:none}
+.sidebarbox{border:1px solid var(--line);border-radius:9px;padding:17px;margin-bottom:18px}.sidebarbox h3{font-size:15px;margin:0 0 12px}.trend{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}.trend:first-of-type{border:0;padding-top:0}.number{font-size:21px;font-weight:900;color:#cbd5ce}.trend p{font-size:11px;line-height:1.35;font-weight:750;margin:0}.trend small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.newsletter{background:#111713;color:white;border-radius:9px;padding:18px}.newsletter h3{font-size:17px;margin:0 0 5px}.newsletter p{font-size:11px;color:#bdc8c0;margin:0 0 12px}.newsletter input{width:100%;border:0;border-radius:5px;padding:10px;margin-bottom:8px;font-size:12px}.newsletter button{width:100%;border:0;background:var(--green);color:white;border-radius:5px;padding:10px;font-size:11px;font-weight:850;cursor:pointer}
+footer{background:#111713;color:white;padding:35px 0 18px}.footmain{display:flex;justify-content:space-between;gap:30px;padding-bottom:25px}.footdesc{font-size:11px;color:#b5c0b8;max-width:300px}.footlinks{display:flex;gap:50px}.footlinks div{display:grid;gap:7px;align-content:start}.footlinks b{font-size:10px;margin-bottom:3px}.footlinks a{font-size:10px;color:#b5c0b8}.copy{border-top:1px solid #303a33;padding-top:15px;font-size:10px;color:#94a198;display:flex;justify-content:space-between}
+@media(max-width:930px){nav{gap:12px}nav a{font-size:10px}.lead{grid-template-columns:1.2fr .9fr}.sidearticle{grid-template-columns:92px 1fr}.sidearticle img{width:92px;height:88px}}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}.toplinks{display:none}.head{height:68px}.mark{width:37px;height:37px}.wordmark{font-size:26px}.menubtn{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:8px 20px 15px;box-shadow:0 12px 18px #0000000c;align-items:stretch;gap:0;flex-direction:column}nav.open{display:flex}nav a{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.breaking .wrap{height:39px}.breaking span{font-size:10px}main{padding-top:22px}.lead{grid-template-columns:1fr;gap:16px}.hero{min-height:370px}.hero-copy{left:19px;right:19px;bottom:20px}.hero h1{font-size:30px}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidearticle{display:block;border:0;padding:0}.sidearticle img{width:100%;height:105px}.sidearticle h3{font-size:12px}.layout{grid-template-columns:1fr;gap:23px;margin-top:34px}.cards{gap:20px 12px}.card img{height:130px}.card h3{font-size:14px}.card p{font-size:10px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidebarbox{margin:0;padding:13px}.newsletter{padding:14px}.footmain{display:block}.footlinks{margin-top:22px;gap:36px}.copy{display:block}.copy span{display:block;margin-top:5px}}
+@media(max-width:390px){.side{grid-template-columns:1fr}.sidearticle{display:grid;grid-template-columns:96px 1fr}.sidearticle img{width:96px;height:85px}.cards{grid-template-columns:1fr}.card img{height:185px}.sidebar{grid-template-columns:1fr}}
+
+.loading-stories{grid-column:1/-1;color:#68736c;font-size:13px;padding:20px 0}
+.card{cursor:pointer}
+.card:focus{outline:2px solid var(--green);outline-offset:3px}
+.story-modal{position:fixed;inset:0;z-index:1000;background:#07110bd9;display:none;overflow:auto;padding:24px 14px}
+.story-modal.open{display:block}
+.story-panel{width:min(820px,100%);margin:30px auto;background:#fff;border-radius:12px;overflow:hidden;position:relative}
+.story-close{position:absolute;right:14px;top:14px;border:0;border-radius:50%;width:38px;height:38px;background:#111713;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.story-cover{width:100%;max-height:420px;object-fit:cover;display:block;background:#edf2ee}
+.story-content{padding:clamp(20px,5vw,42px)}
+.story-content h2{font-size:clamp(25px,5vw,40px);line-height:1.15;letter-spacing:-1px;margin:10px 0}
+.story-content .story-body{white-space:pre-wrap;line-height:1.8;color:#303a33;font-size:15px;margin-top:24px}
+.story-summary{font-size:17px;color:#5f6b63}
+.story-meta{font-size:11px;color:#78847c}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span><strong>MONDAY, 30 NOVEMBER 2026</strong>　|　South Africa</span><div class="toplinks"><a href="#about">About 27Live</a><a href="#contact">Contact</a><a href="#newsletter">News updates</a></div></div></div>
+<header><div class="wrap head">
+<a class="brand" href="#"><span class="mark">27</span><span><span class="wordmark">27<span>Live</span></span><span class="tag" style="display:block">NEWS • MEDIA • ENTERTAINMENT</span></span></a>
+<nav id="nav"><a class="active" href="#">Home</a><a href="#latest">Latest</a><a href="#latest" data-category="South Africa">South Africa</a><a href="#latest" data-category="Politics">Politics</a><a href="#latest" data-category="World">World</a><a href="#latest" data-category="Entertainment">Entertainment</a><a href="#latest" data-category="Sports">Sports</a></nav>
+<div class="actions"><button class="iconbtn" id="searchBtn" aria-label="Open search">⌕</button><button class="menubtn" id="menuBtn" aria-label="Open menu">☰</button></div></div><div class="wrap search" id="search"><input id="searchInput" type="search" placeholder="Search news and stories…"></div></header>
+<div class="breaking"><div class="wrap"><b>BREAKING</b><span>Independent coverage. Important stories. The latest from South Africa and beyond.</span></div></div>
+<main class="wrap">
+<div class="eyebrow">The stories that matter</div>
+
+<section class="lead" id="leadStories">
+  <a class="hero" id="featuredStory" href="#latest">
+    <div class="hero-copy"><span class="pill">Featured story</span><h1>Loading the latest stories…</h1><div class="meta">27Live News Desk</div></div>
+  </a>
+  <div class="side" id="sideStories"></div>
+</section>
+
+<div class="filters"><button class="filter active" data-filter="All">All stories</button><button class="filter" data-filter="South Africa">South Africa</button><button class="filter" data-filter="Politics">Politics</button><button class="filter" data-filter="World">World</button><button class="filter" data-filter="Entertainment">Entertainment</button><button class="filter" data-filter="Sports">Sports</button></div>
+<section class="layout" id="latest"><div><div class="sectionhead"><div><div class="eyebrow">Stay informed</div><h2>Latest News</h2></div><a class="all" href="#latest">ALL STORIES　→</a></div>
+<div class="cards" id="cards"><p class="loading-stories">Loading published stories…</p></div><p id="noResults" style="display:none;color:#68736c;font-size:13px">No stories match your search.</p></div>
+<aside class="sidebar"><div class="sidebarbox"><h3>Trending stories</h3><div class="trend"><span class="number">01</span><p>South Africa's biggest conversations this week<small>Most read</small></p></div><div class="trend"><span class="number">02</span><p>Politics: key developments to keep an eye on<small>Politics</small></p></div><div class="trend"><span class="number">03</span><p>Entertainment and culture making headlines<small>Culture</small></p></div><div class="trend"><span class="number">04</span><p>Sport: results and moments fans are talking about<small>Sport</small></p></div></div>
+<div class="newsletter" id="newsletter"><h3>News in your inbox</h3><p>Get the headlines and important updates from 27Live.</p><form id="subscribe"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form><div id="subscribeMsg" style="font-size:10px;margin-top:8px"></div></div></aside></section>
+</main>
+
+<div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-label="News article">
+  <article class="story-panel">
+    <button class="story-close" id="storyClose" aria-label="Close article">×</button>
+    <img class="story-cover" id="modalImage" alt="" style="display:none">
+    <div class="story-content">
+      <div class="cat" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p class="story-summary" id="modalSummary"></p>
+      <div class="story-meta" id="modalMeta"></div>
+      <div class="story-body" id="modalBody"></div>
+    </div>
+  </article>
+</div>
+
+<footer id="about"><div class="wrap"><div class="footmain"><div><a class="brand" href="#"><span class="mark">27</span><span><span class="wordmark" style="color:#fff">27<span>Live</span></span><span class="tag" style="display:block;color:#aab6ad">NEWS • MEDIA • ENTERTAINMENT</span></span></a><p class="footdesc">Bringing you news, stories and conversations from South Africa and around the world.</p></div><div class="footlinks"><div><b>Explore</b><a href="#latest">Latest news</a><a href="#latest">Politics</a><a href="#latest">Entertainment</a><a href="#latest">Sports</a></div><div id="contact"><b>27Live</b><a href="#about">About us</a><a href="mailto:news@27live.co.za">Contact the newsroom</a><a href="#newsletter">Newsletter</a></div></div></div><div class="copy"><span>© 2026 27Live. All rights reserved.</span><span>NEWS • MEDIA • ENTERTAINMENT</span></div></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA5LP4tRX-6xktWU3FMbbFFcY9R580Zjc0",
+  authDomain: "live-d1d05.firebaseapp.com",
+  projectId: "live-d1d05",
+  storageBucket: "live-d1d05.firebasestorage.app",
+  messagingSenderId: "1074879938650",
+  appId: "1:1074879938650:web:960b96ef095c3c730ed863"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const articlesRef = db.collection("articles");
+let publishedArticles = [];
+let currentCategory = "All";
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value || "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[c]));
+
+function formatDate(value) {
+  const date = typeof value === "number" ? new Date(value) :
+    (value && value.toDate ? value.toDate() : null);
+  return date ? date.toLocaleDateString("en-ZA", {day:"numeric",month:"short",year:"numeric"}) : "27Live News Desk";
+}
+function articleLink(article) {
+  return `#story-${encodeURIComponent(article.id)}`;
+}
+function cardMarkup(a) {
+  const image = a.image ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">` : "";
+  return `<article class="card" tabindex="0" role="button" data-article-id="${esc(a.id)}" data-category="${esc(a.category)}">
+    ${image}<div class="cat">${esc(a.category)}</div>
+    <h3>${esc(a.title)}</h3><p>${esc(a.summary || "")}</p>
+    <div class="meta">${esc(a.author || "27Live News Desk")} · ${formatDate(a.created || a.updated)}</div>
+  </article>`;
+}
+function sideMarkup(a) {
+  const image = a.image ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">` : "";
+  return `<article class="sidearticle" tabindex="0" role="button" data-article-id="${esc(a.id)}">
+    ${image}<div><div class="cat">${esc(a.category)}</div><h3>${esc(a.title)}</h3>
+    <div class="meta">${esc(a.author || "27Live News Desk")} · ${formatDate(a.created || a.updated)}</div></div>
+  </article>`;
+}
+function showArticle(id) {
+  const a = publishedArticles.find(x => x.id === id);
+  if (!a) return;
+  $("modalCategory").textContent = a.category || "News";
+  $("modalTitle").textContent = a.title || "";
+  $("modalSummary").textContent = a.summary || "";
+  $("modalMeta").textContent = `${a.author || "27Live News Desk"} · ${formatDate(a.created || a.updated)}`;
+  $("modalBody").textContent = a.body || "";
+  if (a.image) {
+    $("modalImage").src = a.image;
+    $("modalImage").alt = a.title || "News photograph";
+    $("modalImage").style.display = "block";
+  } else {
+    $("modalImage").removeAttribute("src");
+    $("modalImage").style.display = "none";
+  }
+  $("storyModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  history.replaceState(null, "", articleLink(a));
+}
+function closeArticle() {
+  $("storyModal").classList.remove("open");
+  document.body.style.overflow = "";
+  if (location.hash.startsWith("#story-")) history.replaceState(null, "", location.pathname + location.search);
+}
+function renderStories() {
+  const featured = publishedArticles.find(a => a.featured) || publishedArticles[0];
+  const remaining = publishedArticles.filter(a => !featured || a.id !== featured.id);
+  if (featured) {
+    const hero = $("featuredStory");
+    hero.style.backgroundImage = featured.image ? `linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.04)),url("${String(featured.image).replace(/["\\]/g, "")}")` : "linear-gradient(135deg,#16251b,#283e30)";
+    hero.style.backgroundSize = "cover";
+    hero.style.backgroundPosition = "center";
+    hero.innerHTML = `<div class="hero-copy"><span class="pill">Featured story</span><h1>${esc(featured.title)}</h1><div class="meta">${esc(featured.author || "27Live News Desk")}　•　${esc(featured.category)}　•　${formatDate(featured.created || featured.updated)}</div></div>`;
+    hero.onclick = e => { e.preventDefault(); showArticle(featured.id); };
+  } else {
+    $("featuredStory").style.backgroundImage = "linear-gradient(135deg,#16251b,#283e30)";
+    $("featuredStory").innerHTML = '<div class="hero-copy"><span class="pill">27Live</span><h1>Independent coverage. Important stories.</h1><div class="meta">No published stories yet. Check back soon.</div></div>';
+    $("featuredStory").onclick = e => e.preventDefault();
+  }
+  $("sideStories").innerHTML = remaining.slice(0,3).map(sideMarkup).join("");
+  const q = $("searchInput").value.toLowerCase().trim();
+  const visible = publishedArticles.filter(a => {
+    const categoryMatch = currentCategory === "All" || a.category === currentCategory;
+    const textMatch = `${a.title || ""} ${a.summary || ""} ${a.body || ""} ${a.category || ""}`.toLowerCase().includes(q);
+    return categoryMatch && textMatch;
+  });
+  $("cards").innerHTML = visible.length ? visible.map(cardMarkup).join("") : '<p class="loading-stories">No published stories match your search.</p>';
+  $("noResults").style.display = "none";
+}
+async function loadPublishedStories() {
+  $("cards").innerHTML = '<p class="loading-stories">Loading published stories…</p>';
+  try {
+    // Read all article documents, then expose only published stories on the public page.
+    // This avoids requiring a composite Firestore index for the first launch.
+    const snapshot = await articlesRef.where("status", "==", "published").get();
+    publishedArticles = snapshot.docs
+      .map(doc => ({...doc.data(), id:doc.id}))
+      .filter(article => article.status === "published")
+      .sort((a,b) => Number(b.created || b.updated || 0) - Number(a.created || a.updated || 0));
+    renderStories();
+  } catch (error) {
+    console.error("27Live could not load published articles:", error);
+    $("cards").innerHTML = '<p class="loading-stories">News is temporarily unavailable. Please refresh shortly.</p>';
+    $("featuredStory").innerHTML = '<div class="hero-copy"><span class="pill">27Live</span><h1>We are having trouble loading the latest stories.</h1><div class="meta">Please refresh the page shortly.</div></div>';
+  }
+}
+
+const menu = $("menuBtn"), nav = $("nav"), searchBtn = $("searchBtn"), search = $("search"), searchInput = $("searchInput");
+menu.addEventListener("click", () => nav.classList.toggle("open"));
+searchBtn.addEventListener("click", () => {search.classList.toggle("show"); if (search.classList.contains("show")) searchInput.focus();});
+function filterCards() {
+  const q = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll(".card").forEach(card => {
+    const matchCat = currentCategory === "All" || card.dataset.category === currentCategory;
+    const matchText = card.innerText.toLowerCase().includes(q);
+    card.hidden = !(matchCat && matchText);
+    if (!card.hidden) visible++;
+  });
+  $("noResults").style.display = visible ? "none" : (publishedArticles.length ? "block" : "none");
+}
+document.querySelectorAll("[data-filter]").forEach(btn => btn.addEventListener("click", () => {
+  currentCategory = btn.dataset.filter;
+  document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b.dataset.filter === currentCategory));
+  renderStories();
+  nav.classList.remove("open");
+}));
+document.querySelectorAll("nav [data-category]").forEach(a => a.addEventListener("click", () => {
+  currentCategory = a.dataset.category;
+  document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b.dataset.filter === currentCategory));
+  renderStories();
+  nav.classList.remove("open");
+}));
+searchInput.addEventListener("input", renderStories);
+document.addEventListener("click", e => {
+  const target = e.target.closest("[data-article-id]");
+  if (target) showArticle(target.dataset.articleId);
+});
+document.addEventListener("keydown", e => {
+  const target = e.target.closest("[data-article-id]");
+  if (target && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showArticle(target.dataset.articleId); }
+  if (e.key === "Escape") closeArticle();
+});
+$("storyClose").addEventListener("click", closeArticle);
+$("storyModal").addEventListener("click", e => { if (e.target === $("storyModal")) closeArticle(); });
+$("subscribe").addEventListener("submit", e => {
+  e.preventDefault();
+  $("subscribeMsg").textContent = "Thanks for your interest. Newsletter sign-up will be connected in a later update.";
+  e.target.reset();
+});
+loadPublishedStories();
+</script>
+
+</body></html>

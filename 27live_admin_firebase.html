@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713"><title>27Live Studio | Admin</title>
+<style>
+:root{--green:#159447;--green2:#0d7939;--ink:#151b17;--muted:#738078;--line:#e7ece8;--bg:#f5f7f5;--white:#fff;--nav:#111813}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:var(--nav);color:#fff;padding:24px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 29px;border-bottom:1px solid #2b352e}.mark{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px;letter-spacing:-2px}.brandname{font-size:23px;font-weight:900;letter-spacing:-1px}.brandname span{color:#42c875}.brand small{display:block;color:#aab5ad;font-size:8px;letter-spacing:1.7px;font-weight:800}.navlabel{color:#718077;font-size:9px;letter-spacing:1.5px;font-weight:900;padding:25px 10px 9px}.navitem{width:100%;border:0;background:transparent;color:#c5cec8;text-align:left;padding:11px 12px;border-radius:7px;display:flex;gap:12px;align-items:center;font-size:12px;font-weight:700;margin:2px 0}.navitem .ico{width:17px;text-align:center;font-size:15px}.navitem:hover,.navitem.active{background:#203328;color:#fff}.navitem.active{box-shadow:inset 3px 0 var(--green)}.sidebarbottom{margin-top:auto;padding:15px 10px 0;border-top:1px solid #2b352e;color:#9eaaa1;font-size:10px}.adminbadge{display:flex;align-items:center;gap:9px;margin-top:12px;color:#fff}.avatar{width:30px;height:30px;border-radius:50%;background:#31543e;display:grid;place-items:center;font-weight:800}.main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:var(--ink)}.topright{display:flex;align-items:center;gap:14px}.liveflag{font-size:10px;color:var(--green);font-weight:800;background:#eaf7ee;border-radius:30px;padding:6px 10px}.avatar2{height:32px;width:32px;border-radius:50%;background:#e6f3e9;color:var(--green2);display:grid;place-items:center;font-weight:900}.content{max-width:1220px;margin:auto;padding:30px 34px 55px}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:23px}.eyebrow{font-size:9px;letter-spacing:1.6px;color:var(--green);font-weight:900;text-transform:uppercase}.pagehead h1{font-size:26px;letter-spacing:-.8px;margin:4px 0}.pagehead p{color:var(--muted);font-size:12px;margin:0}.primary{border:0;border-radius:6px;background:var(--green);color:#fff;padding:11px 16px;font-size:11px;font-weight:850}.primary:hover{background:var(--green2)}.secondary{border:1px solid var(--line);background:#fff;border-radius:6px;padding:10px 14px;font-size:11px;font-weight:800;color:#354039}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:17px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:750}.staticon{width:29px;height:29px;border-radius:7px;background:#edf7f0;color:var(--green);display:grid;place-items:center;font-size:15px}.stat strong{display:block;font-size:25px;letter-spacing:-.8px;margin:9px 0 1px}.stat small{font-size:10px;color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:20px}.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panelhead h2{font-size:14px;margin:0}.panelhead p{font-size:10px;color:var(--muted);margin:3px 0 0}.panelbody{padding:19px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:590px}th{text-align:left;color:#89948d;font-size:9px;letter-spacing:.8px;text-transform:uppercase;padding:11px 14px;border-bottom:1px solid var(--line)}td{padding:12px 14px;border-bottom:1px solid #f0f3f1;font-size:11px}tr:last-child td{border-bottom:0}.articlecell{display:flex;align-items:center;gap:10px;min-width:210px}.thumb{width:48px;height:38px;border-radius:5px;object-fit:cover;background:#edf1ee}.arttitle{font-weight:800;max-width:260px}.sub{font-size:9px;color:var(--muted);margin-top:3px}.status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:850}.published{background:#e9f7ed;color:#13813e}.draft{background:#fff5df;color:#946400}.actions{display:flex;gap:6px}.tiny{border:1px solid var(--line);background:#fff;border-radius:5px;padding:6px 8px;font-size:10px;font-weight:750}.tiny.danger{color:#bb3434}.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}.view{display:none}.view.active{display:block}.editorgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.field{margin-bottom:16px}.field label{display:block;font-size:10px;font-weight:850;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe6e1;border-radius:6px;padding:11px 12px;outline:none;background:#fff;font-size:12px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #15944712}.field textarea{resize:vertical;min-height:105px}.field .hint{font-size:9px;color:var(--muted);margin-top:5px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.upload{border:1px dashed #cbd7ce;border-radius:8px;padding:15px;text-align:center;background:#fafcfb}.upload input{font-size:10px;border:0;padding:7px}.preview{width:100%;max-height:170px;object-fit:cover;border-radius:6px;margin-top:8px;display:none}.publishbox{position:sticky;top:88px}.checkrow{display:flex;align-items:center;gap:8px;font-size:10px;color:#4c5950;margin:10px 0}.publishbox .primary,.publishbox .secondary{width:100%;margin-top:8px}.notice{background:#fff8e9;border:1px solid #f1e3bf;color:#775b1c;padding:12px 14px;border-radius:7px;font-size:10px;margin-bottom:18px}.toast{position:fixed;right:22px;bottom:22px;background:#17251c;color:#fff;padding:12px 17px;border-radius:7px;font-size:11px;box-shadow:0 8px 25px #0002;display:none;z-index:50}.mobilehead{display:none}
+@media(max-width:900px){.shell{grid-template-columns:205px 1fr}.content{padding:25px 22px}.topbar{padding:0 22px}.stats{grid-template-columns:repeat(2,1fr)}.editorgrid{grid-template-columns:1fr}.publishbox{position:static}}
+@media(max-width:650px){.shell{display:block}.sidebar{display:none}.mobilehead{display:flex;background:var(--nav);color:white;align-items:center;justify-content:space-between;padding:12px 16px}.mobilehead .brand{padding:0;border:0}.mobilehead .brandname{font-size:19px}.mobilehead .mark{width:32px;height:32px}.mobilehead button{border:1px solid #405047;background:#1b2920;color:white;border-radius:5px;padding:7px 10px;font-size:10px}.topbar{height:54px;padding:0 16px}.content{padding:21px 14px}.pagehead h1{font-size:23px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.panelbody{padding:13px}.panelhead{padding:14px}.row2{grid-template-columns:1fr}.pagehead{align-items:center}.pagehead .primary{padding:10px}.topright .liveflag{display:none}}
+
+.loginwrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#f5f7f5,#edf3ee)}
+.loginbox{width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;box-shadow:0 18px 55px #15251b12}
+.loginbrand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.loginbrand .mark{flex:none}
+.loginbox h1{font-size:24px;margin:0 0 6px;letter-spacing:-.6px}
+.loginbox p{color:var(--muted);font-size:12px;margin:0 0 22px}
+.loginbox .field{margin-bottom:14px}
+.loginbox .primary{width:100%;margin-top:7px}
+.loginerror{display:none;background:#fff0f0;color:#a52d2d;border:1px solid #f2cccc;padding:10px 12px;border-radius:6px;font-size:11px;margin:0 0 14px}
+#appShell{display:none}
+.topright .logout{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 10px;font-size:10px;font-weight:800;color:#354039}
+@media(max-width:650px){.loginbox{padding:23px}}
+
+</style>
+</head>
+<body>
+
+<div class="loginwrap" id="loginScreen">
+  <form class="loginbox" id="loginForm">
+    <div class="loginbrand"><span class="mark">27</span><span><span class="brandname" style="font-size:24px;color:#151b17">27<span style="color:#159447">Live</span> Studio</span><small style="display:block;color:#738078;font-size:8px;letter-spacing:1.7px;font-weight:800">ADMIN WORKSPACE</small></span></div>
+    <h1>Admin sign in</h1>
+    <p>Sign in with your authorised 27Live administrator account.</p>
+    <div class="loginerror" id="loginError" role="alert"></div>
+    <div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Your admin email"></div>
+    <div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+    <button class="primary" id="loginButton" type="submit">Sign in to 27Live</button>
+  </form>
+</div>
+
+<div id="appShell">
+<div class="mobilehead"><div class="brand"><span class="mark">27</span><span><span class="brandname">27<span style="color:#42c875">Live</span> Studio</span><small>ADMIN WORKSPACE</small></span></div><button id="mobileNew">+ New article</button></div>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span class="mark">27</span><span><span class="brandname">27<span>Live</span></span><small>NEWSROOM STUDIO</small></span></div>
+<div class="navlabel">WORKSPACE</div>
+<button class="navitem active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
+<button class="navitem" data-view="articles"><span class="ico">▤</span> All articles</button>
+<button class="navitem" data-view="editor"><span class="ico">＋</span> Write an article</button>
+<div class="navlabel">PUBLISHING</div>
+<button class="navitem" data-filter-status="published"><span class="ico">◉</span> Published</button>
+<button class="navitem" data-filter-status="draft"><span class="ico">◷</span> Drafts</button>
+<div class="sidebarbottom">27Live Admin Workspace<div class="adminbadge"><span class="avatar">27</span><span><b>Administrator</b><br><span style="color:#8b998f">Editorial access</span></span></div></div>
+</aside>
+<div class="main">
+<div class="topbar"><div class="crumb">27Live Studio　/　<strong id="crumb">Dashboard</strong></div><div class="topright"><span class="liveflag">● ADMIN PREVIEW</span><span class="avatar2">27</span><button class="logout" id="logoutButton" type="button">Sign out</button></div></div>
+<div class="content">
+<section class="view active" id="dashboard">
+<div class="pagehead"><div><div class="eyebrow">Your newsroom at a glance</div><h1>Good evening, Editor.</h1><p>Manage your stories and keep 27Live up to date.</p></div><button class="primary" id="dashNew">＋ Write article</button></div>
+<div class="notice"><b>Preview mode:</b> Connected to Firebase. Only the authorised administrator can manage articles; published stories are available for the public website.</div>
+<div class="stats"><div class="stat"><div class="stathead">Total articles <span class="staticon">▤</span></div><strong id="totalCount">0</strong><small>All your stories</small></div><div class="stat"><div class="stathead">Published <span class="staticon">◉</span></div><strong id="publishedCount">0</strong><small>Visible as published in this preview</small></div><div class="stat"><div class="stathead">Drafts <span class="staticon">◷</span></div><strong id="draftCount">0</strong><small>Saved for later</small></div><div class="stat"><div class="stathead">Categories <span class="staticon">▦</span></div><strong>6</strong><small>Editorial sections</small></div></div>
+<div class="panel"><div class="panelhead"><div><h2>Recently updated</h2><p>Your latest article activity</p></div><button class="secondary" id="allArticles">View all articles →</button></div><div class="tablewrap"><table><thead><tr><th>Article</th><th>Category</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="recentRows"></tbody></table><div class="empty" id="recentEmpty">No articles yet. Create your first story to get started.</div></div></div>
+</section>
+<section class="view" id="articles">
+<div class="pagehead"><div><div class="eyebrow">Editorial library</div><h1>All articles</h1><p>Review, edit and manage your newsroom content.</p></div><button class="primary" id="listNew">＋ New article</button></div>
+<div class="panel"><div class="panelhead"><div><h2>Article library</h2><p id="listCount">0 articles</p></div><select id="statusFilter" style="border:1px solid var(--line);padding:8px;border-radius:5px;font-size:10px"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option></select></div><div class="tablewrap"><table><thead><tr><th>Article</th><th>Category</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="articleRows"></tbody></table><div class="empty" id="listEmpty">Your article library is empty.</div></div></div>
+</section>
+<section class="view" id="editor">
+<div class="pagehead"><div><div class="eyebrow">Editorial workspace</div><h1 id="editorHeading">Write a new article</h1><p>Create a story for the 27Live audience.</p></div><button class="secondary" id="backArticles">← Back to articles</button></div>
+<div class="notice">Articles are saved to Firebase. Published stories can be displayed on the public 27Live homepage.</div>
+<form id="articleForm"><input type="hidden" id="articleId">
+<div class="editorgrid"><div class="panel"><div class="panelhead"><div><h2>Article details</h2><p>Write a clear headline and accurate story.</p></div></div><div class="panelbody">
+<div class="field"><label for="title">HEADLINE *</label><input id="title" required maxlength="120" placeholder="Write a strong, accurate headline"></div>
+<div class="field"><label for="summary">SHORT SUMMARY</label><textarea id="summary" maxlength="260" style="min-height:72px" placeholder="A short introduction that appears on the homepage"></textarea><div class="hint">Keep it concise. Maximum 260 characters.</div></div>
+<div class="row2"><div class="field"><label for="category">CATEGORY *</label><select id="category" required><option value="">Select a category</option><option>South Africa</option><option>Politics</option><option>World</option><option>Entertainment</option><option>Sports</option><option>Business</option></select></div><div class="field"><label for="author">AUTHOR</label><input id="author" value="27Live News Desk" maxlength="60"></div></div>
+<div class="field"><label for="body">ARTICLE BODY *</label><textarea id="body" required style="min-height:260px" placeholder="Write your article here. Use clear paragraphs. Verify names, dates, figures and claims before publishing."></textarea><div class="hint">Plain text for this prototype. A rich-text editor can be added in the next stage.</div></div>
+</div></div>
+<div><div class="panel"><div class="panelhead"><div><h2>Featured image</h2><p>Choose a photo for your story.</p></div></div><div class="panelbody"><div class="upload"><div style="font-size:24px">▧</div><b style="font-size:11px">Upload article image</b><div class="hint">JPG, PNG or WEBP · Maximum 5 MB · Uploaded securely through your Cloudinary preset</div><input id="imageFile" type="file" accept="image/*"><img class="preview" id="imagePreview" alt="Image preview"></div></div></div>
+<div class="panel publishbox"><div class="panelhead"><h2>Publishing</h2></div><div class="panelbody"><div class="field"><label for="status">ARTICLE STATUS</label><select id="status"><option value="draft">Save as draft</option><option value="published">Publish article</option></select></div><label class="checkrow"><input type="checkbox" id="featured"> Mark as featured story</label><button class="primary" type="submit" id="saveBtn">Save article</button><button class="secondary" type="button" id="saveDraft">Save draft</button><button class="secondary" type="button" id="cancelEdit">Cancel</button></div></div></div></div>
+</form>
+</section>
+</div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA5LP4tRX-6xktWU3FMbbFFcY9R580Zjc0",
+  authDomain: "live-d1d05.firebaseapp.com",
+  projectId: "live-d1d05",
+  storageBucket: "live-d1d05.firebasestorage.app",
+  messagingSenderId: "1074879938650",
+  appId: "1:1074879938650:web:960b96ef095c3c730ed863"
+};
+const ADMIN_UID = "bOh2QQnZXARbra8gDbKWT1DMFn53";
+const CLOUDINARY_CLOUD_NAME = "d0vytoss";
+const CLOUDINARY_UPLOAD_PRESET = "27live_news_images";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const articlesRef = db.collection("articles");
+
+let articles = [];
+let imageData = "";
+let selectedImageFile = null;
+let currentUser = null;
+const $ = id => document.getElementById(id);
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.style.display = "none", 2800);
+}
+function dateText(v) {
+  const n = typeof v === "number" ? v : (v && v.toMillis ? v.toMillis() : Date.now());
+  return new Date(n).toLocaleDateString("en-ZA", {day:"2-digit",month:"short",year:"numeric"});
+}
+function safe(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function row(a) {
+  const image = a.image ? `<img class="thumb" src="${safe(a.image)}" alt="">` : '<div class="thumb"></div>';
+  return `<tr><td><div class="articlecell">${image}<div><div class="arttitle">${safe(a.title)}</div><div class="sub">${safe(a.author || "27Live News Desk")}</div></div></div></td><td>${safe(a.category)}</td><td><span class="status ${a.status === "published" ? "published" : "draft"}">${a.status === "published" ? "Published" : "Draft"}</span></td><td>${dateText(a.updated)}</td><td><div class="actions"><button class="tiny" data-edit="${safe(a.id)}">Edit</button><button class="tiny danger" data-delete="${safe(a.id)}">Delete</button></div></td></tr>`;
+}
+function fillRows(target, items, empty) {
+  $(target).innerHTML = items.map(row).join("");
+  $(empty).style.display = items.length ? "none" : "block";
+}
+function render() {
+  $("totalCount").textContent = articles.length;
+  $("publishedCount").textContent = articles.filter(a => a.status === "published").length;
+  $("draftCount").textContent = articles.filter(a => a.status === "draft").length;
+  const sorted = [...articles].sort((a,b) => (b.updated || 0) - (a.updated || 0));
+  fillRows("recentRows", sorted.slice(0,5), "recentEmpty");
+  const f = $("statusFilter").value;
+  const shown = sorted.filter(a => f === "all" || a.status === f);
+  fillRows("articleRows", shown, "listEmpty");
+  $("listCount").textContent = `${shown.length} article${shown.length === 1 ? "" : "s"}`;
+}
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name));
+  document.querySelectorAll(".navitem[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  $("crumb").textContent = name === "editor" ? "Write an article" : name === "articles" ? "All articles" : "Dashboard";
+  window.scrollTo(0,0);
+}
+function newArticle() {
+  $("articleForm").reset();
+  $("articleId").value = "";
+  $("author").value = "27Live News Desk";
+  $("editorHeading").textContent = "Write a new article";
+  $("saveBtn").textContent = "Save article";
+  imageData = "";
+  selectedImageFile = null;
+  $("imageFile").value = "";
+  $("imagePreview").style.display = "none";
+  $("status").value = "draft";
+  showView("editor");
+}
+function editArticle(id) {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  newArticle();
+  $("articleId").value = a.id;
+  $("title").value = a.title || "";
+  $("summary").value = a.summary || "";
+  $("category").value = a.category || "";
+  $("author").value = a.author || "";
+  $("body").value = a.body || "";
+  $("status").value = a.status || "draft";
+  $("featured").checked = !!a.featured;
+  imageData = a.image || "";
+  if (imageData) {
+    $("imagePreview").src = imageData;
+    $("imagePreview").style.display = "block";
+  }
+  $("editorHeading").textContent = "Edit article";
+  $("saveBtn").textContent = "Update article";
+}
+async function deleteArticle(id) {
+  if (!confirm("Delete this article? This cannot be undone.")) return;
+  try {
+    await articlesRef.doc(id).delete();
+    articles = articles.filter(a => a.id !== id);
+    render();
+    toast("Article deleted");
+  } catch (e) {
+    console.error(e);
+    toast("Could not delete article. Check your connection and Firestore rules.");
+  }
+}
+async function uploadImage(file) {
+  if (!file) return imageData;
+  const allowed = ["image/jpeg","image/png","image/webp"];
+  if (!allowed.includes(file.type)) throw new Error("Choose a JPG, PNG or WEBP image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Image is over 5 MB. Please choose a smaller image.");
+  const form = new FormData();
+  form.append("file", file);
+  form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {method:"POST", body:form});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error?.message || "Cloudinary image upload failed.");
+  return result.secure_url;
+}
+async function save(statusOverride) {
+  const id = $("articleId").value;
+  const title = $("title").value.trim();
+  const body = $("body").value.trim();
+  const category = $("category").value;
+  if (!title || !body || !category) {
+    toast("Please complete the headline, category and article body.");
+    return;
+  }
+  const saveButton = $("saveBtn");
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving…";
+  try {
+    const old = articles.find(a => a.id === id);
+    let image = imageData;
+    if (selectedImageFile) image = await uploadImage(selectedImageFile);
+    const now = Date.now();
+    const article = {
+      title,
+      summary: $("summary").value.trim(),
+      category,
+      author: $("author").value.trim() || "27Live News Desk",
+      body,
+      status: statusOverride || $("status").value,
+      featured: $("featured").checked,
+      image: image || "",
+      updated: now,
+      created: old?.created || now
+    };
+    if (id) {
+      await articlesRef.doc(id).update(article);
+      articles = articles.map(x => x.id === id ? {...article,id} : x);
+    } else {
+      const doc = await articlesRef.add(article);
+      articles.unshift({...article,id:doc.id});
+    }
+    render();
+    toast(article.status === "published" ? "Article published successfully" : "Draft saved successfully");
+    showView("articles");
+    selectedImageFile = null;
+  } catch (e) {
+    console.error(e);
+    toast(e.message || "Could not save article. Check your Firebase connection and rules.");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = $("articleId").value ? "Update article" : "Save article";
+  }
+}
+async function loadArticles() {
+  try {
+    const snap = await articlesRef.orderBy("updated","desc").get();
+    articles = snap.docs.map(d => ({...d.data(),id:d.id}));
+    render();
+  } catch (e) {
+    console.error(e);
+    toast("Could not load articles. Check Firestore rules.");
+  }
+}
+function showLogin(message="") {
+  $("appShell").style.display = "none";
+  $("loginScreen").style.display = "grid";
+  $("loginError").textContent = message;
+  $("loginError").style.display = message ? "block" : "none";
+}
+function showApp() {
+  $("loginScreen").style.display = "none";
+  $("appShell").style.display = "block";
+}
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = $("loginButton");
+  button.disabled = true;
+  button.textContent = "Signing in…";
+  $("loginError").style.display = "none";
+  try {
+    const credential = await auth.signInWithEmailAndPassword($("loginEmail").value.trim(), $("loginPassword").value);
+    if (credential.user.uid !== ADMIN_UID) {
+      await auth.signOut();
+      throw new Error("This account is not authorised to access the 27Live admin dashboard.");
+    }
+  } catch (e) {
+    $("loginError").textContent = e.message || "Sign-in failed.";
+    $("loginError").style.display = "block";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in to 27Live";
+  }
+});
+$("logoutButton").addEventListener("click", () => auth.signOut());
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    currentUser = null;
+    showLogin();
+    return;
+  }
+  if (user.uid !== ADMIN_UID) {
+    await auth.signOut();
+    showLogin("This account is not authorised to access the 27Live admin dashboard.");
+    return;
+  }
+  currentUser = user;
+  showApp();
+  await loadArticles();
+});
+
+$("articleForm").addEventListener("submit", e => {e.preventDefault(); save();});
+$("saveDraft").addEventListener("click", () => save("draft"));
+$("cancelEdit").addEventListener("click", () => showView("articles"));
+$("backArticles").addEventListener("click", () => showView("articles"));
+$("dashNew").addEventListener("click", newArticle);
+$("listNew").addEventListener("click", newArticle);
+$("mobileNew").addEventListener("click", newArticle);
+$("allArticles").addEventListener("click", () => showView("articles"));
+$("statusFilter").addEventListener("change", render);
+document.querySelectorAll(".navitem[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+document.querySelectorAll("[data-filter-status]").forEach(b => b.addEventListener("click", () => {
+  showView("articles");
+  $("statusFilter").value = b.dataset.filterStatus;
+  render();
+}));
+document.addEventListener("click", e => {
+  const edit = e.target.closest("[data-edit]");
+  const del = e.target.closest("[data-delete]");
+  if (edit) editArticle(edit.dataset.edit);
+  if (del) deleteArticle(del.dataset.delete);
+});
+$("imageFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const allowed = ["image/jpeg","image/png","image/webp"];
+  if (!allowed.includes(file.type)) {
+    toast("Choose a JPG, PNG or WEBP image.");
+    e.target.value = "";
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    toast("Image is over 5 MB. Please choose a smaller image.");
+    e.target.value = "";
+    return;
+  }
+  selectedImageFile = file;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("imagePreview").src = reader.result;
+    $("imagePreview").style.display = "block";
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+
+</body></html>
